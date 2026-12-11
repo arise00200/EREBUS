@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#060609" id="metaTheme">
+<meta name="description" content="EREBUS — エレボス: نظام الرتب والصلاحيات وقانون الصعود من الصفر إلى السيادة.">
+<title>EREBUS — エレボス | نظام الرتب والسيادة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800;900&family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@300;400;500;700;800&family=Shippori+Mincho+B1:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+@property --ang{syntax:'<angle>';initial-value:0deg;inherits:false}
+:root{
+  color-scheme:dark;
+  --bg:#060609;
+  --bone:#f4efe6;
+  --muted:#b3aab6;
+  --subtle:#7a7180;
+  --crimson:#ff3b57;
+  --crimson-deep:#a01b34;
+  --violet:#a17dff;
+  --border:rgba(255,59,87,.16);
+  --border-soft:rgba(255,255,255,.08);
+  --cardA:rgba(24,22,31,.9);
+  --cardB:rgba(12,11,17,.93);
+  --quote-bg:#0c0b12;
+  --throneA:rgba(140,24,50,.34);
+  --soft-crimson:rgba(255,59,87,.1);
+  --soft-violet:rgba(161,125,255,.1);
+  --body-size:16px;
+}
+body.light{
+  color-scheme:light;
+  --bg:#f3efe8;
+  --bone:#241d27;
+  --muted:#575060;
+  --subtle:#877e8b;
+  --crimson:#c22444;
+  --crimson-deep:#8f1834;
+  --violet:#6f4fd0;
+  --border:rgba(160,27,52,.24);
+  --border-soft:rgba(35,28,38,.11);
+  --cardA:rgba(255,255,255,.94);
+  --cardB:rgba(250,247,241,.93);
+  --quote-bg:#fffdf9;
+  --throneA:rgba(194,36,68,.13);
+  --soft-crimson:rgba(194,36,68,.08);
+  --soft-violet:rgba(111,79,208,.1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{
+  margin:0;min-height:100vh;color:var(--muted);
+  font:400 var(--body-size)/1.9 "Tajawal",system-ui,sans-serif;
+  background:var(--bg);-webkit-font-smoothing:antialiased;
+  transition:background .35s,color .35s;
+  overflow-x:hidden;
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse 60% 42% at 82% -6%,rgba(255,59,87,.11),transparent 60%),
+    radial-gradient(ellipse 46% 38% at 3% 42%,rgba(161,125,255,.08),transparent 60%),
+    radial-gradient(ellipse 50% 30% at 50% 108%,rgba(255,59,87,.05),transparent 65%);
+}
+body.light::before{opacity:.55}
+::selection{background:var(--crimson);color:#fff}
+::-webkit-scrollbar{width:9px}
+::-webkit-scrollbar-track{background:#0a0910}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--crimson),var(--violet));border-radius:8px}
+a{color:var(--crimson)}
+button{font:inherit}
+:focus-visible{outline:2px solid var(--crimson);outline-offset:3px;border-radius:4px}
+
+/* ---------- skip ---------- */
+.skip{position:fixed;top:-70px;right:16px;z-index:1200;padding:10px 18px;background:var(--crimson);color:#fff;text-decoration:none;border-radius:0 0 10px 10px;font-weight:700;transition:top .25s}
+.skip:focus{top:0}
+
+/* ---------- preloader ---------- */
+#loader{position:fixed;inset:0;z-index:9999;background:#050508;display:grid;place-items:center;transition:opacity .7s ease,visibility .7s ease}
+#loader.done{opacity:0;visibility:hidden;pointer-events:none}
+.loader-core{text-align:center}
+.loader-rings{position:relative;width:112px;height:112px;margin:0 auto 24px}
+.loader-rings i{position:absolute;border-radius:50%;border:1px solid transparent}
+.loader-rings i:nth-child(1){inset:0;border-top-color:#ff3b57;border-right-color:rgba(255,59,87,.25);animation:rot 1.3s linear infinite}
+.loader-rings i:nth-child(2){inset:15px;border-bottom-color:#a17dff;border-left-color:rgba(161,125,255,.25);animation:rot 2s linear infinite reverse}
+.loader-rings i:nth-child(3){inset:30px;border-top-color:rgba(244,239,230,.75);animation:rot 2.7s linear infinite}
+.loader-rings b{position:absolute;inset:0;display:grid;place-items:center;font:800 24px "Cinzel",serif;color:#f4efe6;letter-spacing:.08em}
+.loader-word{font:700 14px "Cinzel",serif;letter-spacing:.6em;color:#f4efe6;padding-left:.6em;margin-bottom:8px}
+.loader-sub{font:400 12px "Tajawal";letter-spacing:.18em;color:#776e7d}
+.loader-bar{direction:ltr;position:relative;width:190px;height:1px;margin:20px auto 0;background:rgba(255,59,87,.16);overflow:hidden}
+.loader-bar i{position:absolute;top:0;left:0;width:38%;height:100%;background:linear-gradient(90deg,transparent,#ff3b57,transparent);animation:bar 1.15s ease-in-out infinite}
+@keyframes bar{from{transform:translateX(-260%)}to{transform:translateX(460%)}}
+@keyframes rot{to{transform:rotate(360deg)}}
+
+/* ---------- cursor ---------- */
+#cDot,#cRing{position:fixed;top:0;left:0;pointer-events:none;z-index:10000;border-radius:50%;transform:translate(-50%,-50%)}
+#cDot{width:7px;height:7px;background:var(--crimson);box-shadow:0 0 14px rgba(255,59,87,.85)}
+#cRing{width:38px;height:38px;border:1.5px solid rgba(255,59,87,.55);transition:width .25s ease,height .25s ease,border-color .25s ease,background .25s ease}
+body.cur-hover #cRing{width:62px;height:62px;border-color:var(--crimson);background:rgba(255,59,87,.06)}
+@media (hover:hover) and (pointer:fine){body{cursor:none}a,button,input,.rank-card,.law,.stat{cursor:none}}
+@media (hover:none),(max-width:900px){#cDot,#cRing{display:none}}
+
+/* ---------- background layers ---------- */
+#space{position:fixed;inset:0;z-index:0;pointer-events:none}
+.grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.07;mix-blend-mode:overlay;background-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="140" height="140"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><rect width="140" height="140" filter="url(%23n)" opacity="0.55"/></svg>')}
+
+/* ---------- progress ---------- */
+.progress{position:fixed;top:0;right:0;z-index:600;height:2px;width:0;background:linear-gradient(90deg,var(--crimson),var(--violet));box-shadow:0 0 14px var(--crimson)}
+
+/* ---------- topbar ---------- */
+.topbar{position:fixed;top:0;right:0;left:0;z-index:500;background:rgba(6,6,10,.72);border-bottom:1px solid var(--border-soft);backdrop-filter:blur(16px)}
+body.light .topbar{background:rgba(243,239,232,.78)}
+.top-inner{max-width:1280px;margin:auto;min-height:66px;padding:9px 22px;display:flex;align-items:center;gap:12px}
+.brand{display:inline-flex;align-items:center;gap:12px;text-decoration:none}
+.brand-mark{width:40px;height:40px;display:grid;place-items:center;border:1.5px solid rgba(255,59,87,.55);border-radius:11px 3px 11px 3px;color:#ff7d92;font:700 19px "Shippori Mincho B1",serif;background:linear-gradient(145deg,rgba(255,59,87,.16),rgba(161,125,255,.07));box-shadow:0 0 22px rgba(255,59,87,.16)}
+.brand-txt{display:flex;flex-direction:column;line-height:1.3}
+.brand-name{font:800 15px "Cinzel",serif;letter-spacing:.3em;color:var(--bone)}
+.brand-jp{font:500 9px "Shippori Mincho B1";letter-spacing:.42em;color:var(--subtle)}
+.actions{display:flex;align-items:center;gap:7px;margin-right:auto}
+.icon-btn{min-width:38px;height:38px;padding:0 9px;display:inline-grid;place-items:center;border:1px solid var(--border-soft);border-radius:9px 3px 9px 3px;background:transparent;color:var(--bone);cursor:pointer;transition:.22s;font-size:16px}
+.icon-btn:hover{color:var(--crimson);border-color:var(--border);background:var(--soft-crimson)}
+.font-control{display:flex;border:1px solid var(--border-soft);border-radius:9px 3px 9px 3px;overflow:hidden}
+.font-control button{height:36px;min-width:35px;border:0;background:transparent;color:var(--bone);cursor:pointer;font-size:12px;font-weight:700;transition:.2s}
+.font-control button:hover{color:var(--crimson);background:var(--soft-crimson)}
+.font-control .label{padding:0 9px;color:var(--subtle);cursor:default;font-weight:500}
+.font-control .label:hover{background:transparent;color:var(--subtle)}
+.menu-btn{display:none}
+@media (max-width:900px){.menu-btn{display:inline-grid}}
+
+/* ---------- rail nav ---------- */
+.rail{position:fixed;right:15px;top:50%;transform:translateY(-50%);z-index:400;display:flex;flex-direction:column;gap:6px;padding:9px 7px;background:rgba(12,11,18,.62);border:1px solid var(--border-soft);border-radius:15px 4px 15px 4px;backdrop-filter:blur(14px)}
+body.light .rail{background:rgba(255,255,255,.66)}
+.rail a{position:relative;width:41px;height:41px;display:grid;place-items:center;border-radius:10px 3px 10px 3px;color:var(--subtle);text-decoration:none;transition:.25s}
+.rail a .k{font:700 15px "Shippori Mincho B1",serif}
+.rail a:hover{color:var(--crimson);background:var(--soft-crimson)}
+.rail a.active{color:#ff8ea0;background:linear-gradient(145deg,rgba(255,59,87,.16),transparent);box-shadow:inset 0 0 0 1px rgba(255,59,87,.35)}
+.rail a.active::after{content:"";position:absolute;left:-9px;top:50%;transform:translateY(-50%);width:4px;height:4px;border-radius:50%;background:var(--crimson);box-shadow:0 0 10px var(--crimson)}
+.rail a .tip{position:absolute;right:56px;top:50%;transform:translateY(-50%) translateX(8px);opacity:0;pointer-events:none;white-space:nowrap;font:500 12px "Tajawal";color:var(--bone);background:rgba(14,13,20,.96);border:1px solid var(--border-soft);padding:6px 13px;border-radius:8px 2px 8px 2px;transition:.25s}
+body.light .rail a .tip{background:rgba(255,255,255,.97)}
+.rail a:hover .tip{opacity:1;transform:translateY(-50%) translateX(0)}
+@media (max-width:1150px){.rail{display:none}}
+
+/* ---------- mobile menu ---------- */
+#menuOverlay{position:fixed;inset:0;z-index:800;background:rgba(5,5,9,.97);backdrop-filter:blur(14px);display:flex;flex-direction:column;justify-content:center;padding:46px 34px;opacity:0;visibility:hidden;transition:.35s}
+#menuOverlay.open{opacity:1;visibility:visible}
+#menuClose{position:absolute;top:18px;left:18px}
+.mlink{display:flex;align-items:baseline;gap:15px;color:var(--bone);text-decoration:none;font:700 25px "Aref Ruqaa",serif;padding:13px 0;border-bottom:1px solid var(--border-soft);opacity:0;transform:translateY(16px);transition:.45s}
+#menuOverlay.open .mlink{opacity:1;transform:none}
+.mlink .mk{font:500 13px "Shippori Mincho B1";color:var(--crimson)}
+.mlink .mi{margin-right:auto;color:var(--subtle);font-size:17px}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:150px 22px 110px;overflow:hidden;z-index:2}
+.hero-glow{position:absolute;width:min(680px,92vw);height:440px;top:-130px;left:50%;transform:translateX(-50%);background:radial-gradient(ellipse,rgba(255,59,87,.15),transparent 66%);pointer-events:none}
+.hero-glow.g2{top:auto;bottom:-190px;background:radial-gradient(ellipse,rgba(161,125,255,.1),transparent 66%)}
+.vtext{position:absolute;left:32px;top:50%;transform:translateY(-50%);writing-mode:vertical-rl;font:500 12px "Shippori Mincho B1";letter-spacing:.5em;color:var(--subtle);display:flex;align-items:center;gap:16px;z-index:2}
+.vtext::after{content:"";width:1px;height:90px;background:linear-gradient(180deg,var(--crimson),transparent)}
+.vtext2{position:absolute;right:32px;top:50%;transform:translateY(-50%);writing-mode:vertical-rl;font:600 10px "Cinzel",serif;letter-spacing:.42em;color:var(--subtle);display:flex;align-items:center;gap:16px;z-index:2}
+.vtext2::after{content:"";width:1px;height:90px;background:linear-gradient(180deg,var(--violet),transparent)}
+.eyebrow{display:inline-flex;align-items:center;gap:14px;font:600 11px "Cinzel",serif;letter-spacing:.4em;color:#ff7d92}
+.eyebrow::before,.eyebrow::after{content:"";width:44px;height:1px;background:linear-gradient(90deg,transparent,var(--crimson))}
+.eyebrow::after{background:linear-gradient(90deg,var(--crimson),transparent)}
+.hero h1{margin:18px 0 0;font:900 clamp(3.4rem,11.5vw,8.2rem)/1 "Cinzel",serif;letter-spacing:.05em;color:transparent;background:linear-gradient(180deg,#fff 4%,#ffc2cd 42%,#ff3b57 82%);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 6px 30px rgba(255,59,87,.25))}
+body.light .hero h1{background-image:linear-gradient(180deg,#33202b,#c22444 78%)}
+.hero h1 .ltr{display:inline-block;opacity:0;transform:translateY(70px) rotate(7deg);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+body.loaded .hero h1 .ltr{opacity:1;transform:none}
+.hero h1 .ltr:nth-child(1){transition-delay:.15s}.hero h1 .ltr:nth-child(2){transition-delay:.22s}.hero h1 .ltr:nth-child(3){transition-delay:.29s}.hero h1 .ltr:nth-child(4){transition-delay:.36s}.hero h1 .ltr:nth-child(5){transition-delay:.43s}.hero h1 .ltr:nth-child(6){transition-delay:.5s}
+.hero-ar{margin:20px 0 0;font:700 clamp(1.45rem,3.6vw,2.35rem)/1.7 "Aref Ruqaa",serif;color:var(--bone)}
+.hero-ar em{font-style:normal;color:var(--crimson)}
+.hero-rule{display:flex;align-items:center;gap:14px;margin:22px auto;color:var(--crimson)}
+.hero-rule::before,.hero-rule::after{content:"";width:min(130px,26vw);height:1px;background:linear-gradient(90deg,transparent,var(--crimson),transparent);opacity:.6}
+.hero-rule i{width:9px;height:9px;background:var(--crimson);transform:rotate(45deg);box-shadow:0 0 16px var(--crimson)}
+.hero-desc{max-width:680px;margin:0;color:var(--muted);font-size:1.04rem}
+.anim{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+body.loaded .anim{opacity:1;transform:none}
+.d1{transition-delay:.55s}.d2{transition-delay:.7s}.d3{transition-delay:.85s}.d4{transition-delay:1s}.d5{transition-delay:1.15s}
+.meta-chips{display:flex;justify-content:center;flex-wrap:wrap;gap:9px 12px;margin-top:26px}
+.mchip{display:inline-flex;align-items:center;gap:8px;padding:7px 16px;border:1px solid var(--border-soft);border-radius:4px 14px 4px 14px;background:rgba(255,255,255,.02);font-size:12.5px;color:var(--subtle);backdrop-filter:blur(6px)}
+.mchip b{color:var(--bone);font-weight:500}
+.stats{display:flex;justify-content:center;flex-wrap:wrap;gap:14px;margin-top:36px}
+.stat{min-width:158px;padding:18px 20px;text-align:center;border:1px solid var(--border-soft);border-radius:5px 18px 5px 18px;background:linear-gradient(160deg,rgba(255,59,87,.07),rgba(161,125,255,.03) 70%,transparent);backdrop-filter:blur(8px)}
+.stat b{display:block;font:800 32px "Cinzel",serif;color:var(--bone);line-height:1.2}
+.stat span{font-size:12px;color:var(--subtle)}
+.scroll-cue{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:9px;color:var(--subtle);font-size:11px;letter-spacing:.22em}
+.cue-line{width:1px;height:46px;background:rgba(255,59,87,.18);position:relative;overflow:hidden}
+.cue-line i{position:absolute;top:-42%;left:0;width:100%;height:42%;background:var(--crimson);animation:cue 1.9s ease-in-out infinite}
+@keyframes cue{to{top:112%}}
+
+/* ---------- marquee ---------- */
+.marquee{position:relative;z-index:2;border-top:1px solid var(--border-soft);border-bottom:1px solid var(--border-soft);padding:13px 0;overflow:hidden;background:rgba(255,59,87,.03)}
+.mq-track{display:inline-flex;white-space:nowrap;direction:ltr;animation:mq 30s linear infinite}
+.mq-track span{font:600 12.5px "Cinzel",serif;letter-spacing:.32em;color:var(--subtle);padding:0 28px;display:inline-flex;align-items:center;gap:28px}
+.mq-track span::after{content:"";width:7px;height:7px;background:var(--crimson);transform:rotate(45deg);opacity:.75}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* ---------- layout ---------- */
+.wrap{max-width:1180px;margin:0 auto;padding:64px max(22px,4vw) 30px;position:relative;z-index:2}
+section{margin:76px 0;position:relative}
+.sec-head{position:relative;margin-bottom:36px}
+.sec-ghost{position:absolute;top:-46px;right:-4px;font:900 7.4rem/1 "Cinzel",serif;color:transparent;-webkit-text-stroke:1px rgba(255,59,87,.13);line-height:1;pointer-events:none;user-select:none}
+.sec-eyebrow{font:600 10px "Cinzel",serif;letter-spacing:.42em;color:#ff7d92}
+.sec-head h2{font:700 clamp(1.55rem,3.4vw,2.25rem)/1.55 "Aref Ruqaa",serif;color:var(--bone);margin:10px 0 6px}
+.sec-lead{margin:0;color:var(--subtle);font-size:.95rem;max-width:660px}
+
+/* reveal */
+[data-reveal]{opacity:0;transform:translateY(30px);transition:opacity .85s ease var(--d,0s),transform .85s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
+[data-reveal].in{opacity:1;transform:none}
+
+/* intro */
+.intro{position:relative;padding:28px 30px 24px;border:1px solid var(--border-soft);border-radius:5px 20px 5px 20px;background:linear-gradient(150deg,var(--soft-crimson),var(--soft-violet) 65%,transparent);backdrop-filter:blur(8px);font-size:.98rem}
+.intro::before{content:"\00AB";position:absolute;top:2px;right:18px;font:700 46px "Aref Ruqaa",serif;color:var(--crimson);opacity:.28}
+.intro strong{color:var(--crimson)}
+
+/* ---------- throne (emperor) ---------- */
+.throne{position:relative;overflow:hidden;display:grid;grid-template-columns:132px 1fr;gap:26px;padding:32px 30px;margin-bottom:16px;border:1px solid rgba(255,59,87,.42);border-radius:5px 22px 5px 22px;background:linear-gradient(115deg,var(--throneA),var(--cardB) 58%);box-shadow:0 20px 55px rgba(130,22,52,.2)}
+.throne .orbit{position:absolute;left:-72px;top:-72px;width:250px;height:250px;border-radius:50%;border:1px dashed rgba(255,59,87,.28);animation:rot 44s linear infinite;pointer-events:none}
+.throne .orbit.o2{width:330px;height:330px;left:-112px;top:-112px;border-color:rgba(161,125,255,.2);animation-duration:68s;animation-direction:reverse}
+.embers{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.embers i{position:absolute;bottom:-8px;border-radius:50%;background:radial-gradient(circle,#ffa9b6,var(--crimson) 62%,transparent);opacity:0;animation:rise linear infinite}
+@keyframes rise{0%{transform:translateY(0) scale(1);opacity:0}10%{opacity:.9}100%{transform:translateY(-340px) scale(.15);opacity:0}}
+.throne-side{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+.crown{width:96px;filter:drop-shadow(0 0 16px rgba(255,59,87,.4))}
+.crown .cp{fill:none;stroke:#ff5c74;stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:440;stroke-dashoffset:440}
+.crown .cc{fill:none;stroke:#ff5c74;stroke-width:2.2;stroke-dasharray:26;stroke-dashoffset:26}
+.in .crown .cp{stroke-dashoffset:0;transition:stroke-dashoffset 1.7s ease .25s}
+.in .crown .cc{stroke-dashoffset:0;transition:stroke-dashoffset .8s ease 1.3s}
+.throne-num{font:800 11px "Cinzel",serif;letter-spacing:.34em;color:#ff7d92}
+.throne-main{position:relative;z-index:1}
+
+/* ---------- spine & rank cards ---------- */
+.spine{position:relative;padding-right:56px}
+.spine.plain{padding-right:0}
+.spine.plain::before,.spine.plain .flow{display:none}
+.spine::before{content:"";position:absolute;right:27px;top:10px;bottom:10px;width:2px;background:linear-gradient(180deg,transparent,rgba(255,59,87,.55) 7%,rgba(255,59,87,.55) 93%,transparent)}
+.spine .flow{position:absolute;right:23px;width:10px;height:90px;border-radius:50%;background:radial-gradient(circle,rgba(255,150,168,.95),transparent 70%);filter:blur(1px);animation:flowY 5.5s ease-in-out infinite;pointer-events:none}
+@keyframes flowY{0%{top:0;opacity:0}12%{opacity:1}86%{opacity:1}100%{top:calc(100% - 90px);opacity:0}}
+.rank-card{position:relative;margin-bottom:16px;padding:24px 26px;border:1px solid var(--border-soft);border-radius:5px 17px 5px 17px;background:linear-gradient(150deg,var(--cardA),var(--cardB));backdrop-filter:blur(9px);transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .35s,box-shadow .35s;will-change:transform}
+.rank-card::before{content:"";position:absolute;top:-1px;right:-1px;border-style:solid;border-width:0 23px 23px 0;border-color:transparent var(--bg) transparent transparent;border-top-right-radius:4px}
+.rank-card:hover{border-color:rgba(255,59,87,.45);box-shadow:0 18px 46px rgba(140,25,55,.16)}
+.node{position:absolute;right:-40px;top:32px;width:20px;height:20px;border-radius:50%;border:2px solid var(--crimson);background:var(--bg);box-shadow:0 0 0 6px rgba(255,59,87,.07);z-index:2;transition:.3s}
+.node::after{content:"";position:absolute;inset:5px;border-radius:50%;background:var(--crimson);opacity:.85}
+.rank-card:hover .node{box-shadow:0 0 0 8px rgba(255,59,87,.14),0 0 20px rgba(255,59,87,.55)}
+.ghost{position:absolute;top:6px;left:16px;font:900 4.4rem/1 "Cinzel",serif;color:transparent;-webkit-text-stroke:1px rgba(255,59,87,.14);pointer-events:none;user-select:none;transition:.35s}
+.rank-card:hover .ghost{-webkit-text-stroke-color:rgba(255,59,87,.32)}
+.rank-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:7px}
+.rank-name{margin:0;font:800 17.5px "Tajawal";color:var(--bone)}
+.rank-en{font:600 10.5px "Cinzel",serif;letter-spacing:.2em;color:#ff7d92}
+.tag{margin-right:auto;padding:3px 13px;border:1px solid rgba(255,59,87,.32);border-radius:4px 12px 4px 12px;background:var(--soft-crimson);color:var(--crimson);font-size:11px;white-space:nowrap}
+.rank-card p{margin:0 0 11px;color:var(--muted);font-size:14px;max-width:660px}
+.perks{display:flex;flex-wrap:wrap;gap:6px 18px;list-style:none;margin:0;padding:0;color:var(--subtle);font-size:12.5px}
+.perks li::before{content:"\25C6";margin-left:6px;color:var(--crimson);font-size:8px;vertical-align:2px}
+
+/* violet variant = guilds */
+.spine.violet::before{background:linear-gradient(180deg,transparent,rgba(161,125,255,.55) 7%,rgba(161,125,255,.55) 93%,transparent)}
+.spine.violet .flow{background:radial-gradient(circle,rgba(197,170,255,.95),transparent 70%)}
+.spine.violet .node{border-color:var(--violet);box-shadow:0 0 0 6px rgba(161,125,255,.08)}
+.spine.violet .node::after{background:var(--violet)}
+.spine.violet .rank-card:hover .node{box-shadow:0 0 0 8px rgba(161,125,255,.15),0 0 20px rgba(161,125,255,.55)}
+.spine.violet .ghost{-webkit-text-stroke-color:rgba(161,125,255,.15)}
+.spine.violet .rank-card:hover .ghost{-webkit-text-stroke-color:rgba(161,125,255,.34)}
+.spine.violet .rank-en{color:#b79bff}
+.spine.violet .tag{border-color:rgba(161,125,255,.34);background:var(--soft-violet);color:var(--violet)}
+.spine.violet .perks li::before{color:var(--violet)}
+.spine.violet .rank-card:hover{border-color:rgba(161,125,255,.45);box-shadow:0 18px 46px rgba(84,58,140,.18)}
+.rank-card.zero{border-color:rgba(161,125,255,.36);background:linear-gradient(150deg,rgba(88,61,131,.2),var(--cardB))}
+
+/* ---------- mapping ---------- */
+.map-grid{display:grid;grid-template-columns:1fr 130px 1fr;gap:14px;align-items:stretch;margin-bottom:16px}
+.map-box{padding:22px 24px;border:1px solid var(--border-soft);border-radius:5px 17px 5px 17px;background:linear-gradient(155deg,var(--cardA),var(--cardB))}
+.map-box.violet{border-color:rgba(161,125,255,.28)}
+.map-box h3{margin:4px 0 4px;font:700 19px "Aref Ruqaa",serif;color:var(--bone)}
+.mb-tag{font:600 9.5px "Cinzel",serif;letter-spacing:.3em;color:#ff7d92}
+.map-box.violet .mb-tag{color:#b79bff}
+.map-box ul{list-style:none;margin:12px 0 0;padding:0;font-size:13px;color:var(--muted)}
+.map-box li{padding:8px 0;border-bottom:1px dashed var(--border-soft)}
+.map-box li:last-child{border-bottom:0}
+.map-mid{display:grid;place-items:center}
+.map-arrows{width:118px;max-width:100%}
+.map-arrows .dash{stroke:var(--crimson);stroke-width:1.7;stroke-dasharray:5 7;animation:dashm 1.15s linear infinite;opacity:.85;fill:none}
+.map-arrows .dash.bk{stroke:var(--violet);animation-direction:reverse}
+.map-arrows .arr{fill:var(--crimson)}
+.map-arrows .arr.bk{fill:var(--violet)}
+@keyframes dashm{to{stroke-dashoffset:-12}}
+.laws{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.law{padding:24px 21px;border:1px solid var(--border-soft);border-radius:5px 17px 5px 17px;background:linear-gradient(160deg,rgba(255,255,255,.025),transparent);transition:transform .3s,border-color .3s,box-shadow .3s}
+.law:hover{transform:translateY(-5px);border-color:rgba(255,59,87,.42);box-shadow:0 16px 38px rgba(130,22,52,.15)}
+.law-ico{width:46px;height:46px;margin-bottom:14px;display:grid;place-items:center;transform:rotate(45deg);border:1px solid rgba(255,59,87,.42);border-radius:9px 2px 9px 2px;background:var(--soft-crimson)}
+.law-ico span{display:grid;place-items:center;transform:rotate(-45deg);width:100%;height:100%;font-size:19px;color:var(--crimson)}
+.law strong{display:block;color:var(--bone);font-size:14.5px;margin-bottom:6px}
+.law p{margin:0;color:var(--subtle);font-size:13px;line-height:1.85}
+
+/* ---------- quote ---------- */
+.quote{position:relative;margin-top:30px;padding:2px;border-radius:15px 5px 15px 5px;background:conic-gradient(from var(--ang),rgba(255,59,87,.85),rgba(161,125,255,.85) 28%,rgba(255,59,87,.06) 52%,rgba(255,59,87,.85));animation:spinang 7s linear infinite}
+@keyframes spinang{to{--ang:360deg}}
+.quote-inner{padding:28px 26px;text-align:center;border-radius:13px 4px 13px 4px;background:var(--quote-bg)}
+.quote-inner p{margin:0;font:700 20px/2 "Aref Ruqaa",serif;color:var(--bone)}
+.quote-inner small{display:block;margin-top:12px;font:600 9.5px "Cinzel",serif;letter-spacing:.4em;color:#ff7d92}
+
+/* ---------- ascent ---------- */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.step{position:relative;padding:58px 22px 24px;border:1px solid var(--border-soft);border-radius:5px 17px 5px 17px;background:linear-gradient(160deg,var(--cardA),var(--cardB));transition:transform .3s,border-color .3s}
+.step:hover{transform:translateY(-5px);border-color:rgba(255,59,87,.4)}
+.step-num{position:absolute;top:12px;left:16px;font:900 46px "Cinzel",serif;color:transparent;-webkit-text-stroke:1px rgba(255,59,87,.24);line-height:1}
+.step-ico{width:42px;height:42px;margin-bottom:12px;display:grid;place-items:center;border:1px solid rgba(255,59,87,.35);border-radius:10px 3px 10px 3px;background:var(--soft-crimson);font-size:18px}
+.step strong{display:block;color:var(--bone);font-size:15px;margin-bottom:6px}
+.step p{margin:0;color:var(--subtle);font-size:13px;line-height:1.85}
+
+/* ---------- footer ---------- */
+footer{position:relative;z-index:2;border-top:1px solid var(--border-soft);padding:44px 20px 34px;text-align:center;color:var(--subtle);font-size:12px}
+.foot-brand{font:800 15px "Cinzel",serif;letter-spacing:.42em;color:var(--bone);margin-bottom:8px}
+.foot-label{margin-top:10px;font:700 9.5px "Cinzel",serif;letter-spacing:.44em;color:#ff7d92}
+
+/* ---------- to top ---------- */
+.to-top{position:fixed;bottom:22px;left:22px;z-index:700;width:46px;height:46px;display:grid;place-items:center;border:1px solid var(--border);border-radius:11px 3px 11px 3px;background:var(--cardA);color:var(--crimson);cursor:pointer;font-size:19px;opacity:0;visibility:hidden;transform:translateY(12px);transition:.3s;backdrop-filter:blur(10px)}
+.to-top.show{opacity:1;visibility:visible;transform:none}
+.to-top:hover{background:var(--soft-crimson)}
+
+/* ---------- search ---------- */
+#searchOverlay{position:fixed;inset:0;z-index:900;display:grid;justify-items:center;align-content:start;padding-top:13vh;background:rgba(4,4,8,.84);backdrop-filter:blur(12px);opacity:0;visibility:hidden;transition:.3s}
+#searchOverlay.open{opacity:1;visibility:visible}
+.s-box{width:min(640px,92vw);border:1px solid var(--border-soft);border-radius:6px 20px 6px 20px;background:rgba(15,14,22,.98);box-shadow:0 34px 90px rgba(0,0,0,.55);overflow:hidden}
+body.light .s-box{background:rgba(255,255,255,.98)}
+.s-row{display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--border-soft);color:var(--crimson);font-size:18px}
+.s-row input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--bone);font:500 17px "Tajawal"}
+.s-row input::placeholder{color:var(--subtle)}
+.s-hint{padding:8px 20px;font-size:11px;color:var(--subtle);border-bottom:1px solid var(--border-soft)}
+.s-res{max-height:52vh;overflow:auto;padding:9px}
+.s-item{display:flex;align-items:center;gap:11px;padding:11px 13px;border-radius:8px 2px 8px 2px;color:var(--muted);text-decoration:none;transition:.2s;font-size:13.5px}
+.s-item:hover{background:var(--soft-crimson);color:var(--bone)}
+.s-item .si-name{font-weight:800;color:var(--bone)}
+.s-item .si-tag{font-size:10.5px;color:var(--crimson);border:1px solid var(--border);padding:2px 9px;border-radius:3px 9px 3px 9px;white-space:nowrap}
+.s-item .si-group{margin-right:auto;font-size:11px;color:var(--subtle);white-space:nowrap}
+.s-empty{padding:20px;text-align:center;color:var(--subtle)}
+
+/* ---------- responsive ---------- */
+@media (max-width:1000px){
+  .laws,.steps{grid-template-columns:1fr}
+  .map-grid{grid-template-columns:1fr}
+  .map-mid{padding:4px 0}
+  .map-arrows{width:70px;transform:rotate(90deg)}
+  .throne{grid-template-columns:1fr;text-align:center}
+  .throne-side{order:-1}
+  .rank-top{justify-content:center}
+  .throne .rank-top{justify-content:center}
+  .throne p{margin-right:auto;margin-left:auto}
+}
+@media (max-width:640px){
+  .top-inner{padding:8px 12px;gap:6px}
+  .brand-jp{display:none}
+  .font-control .label{display:none}
+  .vtext,.vtext2{display:none}
+  .hero{padding:130px 16px 100px}
+  .stats{gap:10px}
+  .stat{min-width:132px;padding:14px 16px}
+  .sec-ghost{font-size:4.6rem;top:-24px}
+  .spine{padding-right:40px}
+  .spine::before{right:19px}
+  .spine .flow{right:15px}
+  .node{right:-31px;top:26px;width:16px;height:16px}
+  .node::after{inset:4px}
+  .rank-card{padding:18px 16px}
+  .ghost{font-size:3.2rem}
+  .tag{margin-right:0}
+  .intro{padding:24px 20px 20px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001s !important;transition-duration:.001s !important}
+  html{scroll-behavior:auto}
+}
+@media print{
+  body::before,.grain,#space,#cDot,#cRing,.topbar,.rail,.to-top,#searchOverlay,#menuOverlay,.progress,.scroll-cue,.marquee,#loader{display:none !important}
+  body{background:#fff;color:#222}
+  .wrap{padding:0}
+  [data-reveal]{opacity:1;transform:none}
+}
+</style>
+<base target="_blank">
+</head>
+<body id="top">
+<a class="skip" href="#main">تخطي إلى المحتوى</a>
+
+<div id="loader" aria-hidden="true">
+  <div class="loader-core">
+    <div class="loader-rings"><i></i><i></i><i></i><b>王</b></div>
+    <div class="loader-word">EREBUS</div>
+    <div class="loader-sub">انخفض إلى الهاوية…</div>
+    <div class="loader-bar"><i></i></div>
+  </div>
+</div>
+
+<div id="cDot" aria-hidden="true"></div>
+<div id="cRing" aria-hidden="true"></div>
+<canvas id="space" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+<div class="progress" id="progress"></div>
+
+<header class="topbar">
+  <div class="top-inner">
+    <button class="icon-btn menu-btn" id="menuBtn" aria-label="فتح القائمة" aria-expanded="false">☰</button>
+    <a class="brand" href="#top" aria-label="EREBUS — エレボス">
+      <span class="brand-mark" aria-hidden="true">王</span>
+      <span class="brand-txt"><span class="brand-name">EREBUS</span><span class="brand-jp">エレボス · 王国の階級</span></span>
+    </a>
+    <div class="actions">
+      <button class="icon-btn" id="searchBtn" aria-label="بحث" title="بحث (/)" type="button">⌕</button>
+      <div class="font-control" role="group" aria-label="حجم الخط">
+        <button type="button" data-size="small" aria-label="تصغير الخط">A−</button>
+        <button class="label" type="button" disabled>عادي</button>
+        <button type="button" data-size="large" aria-label="تكبير الخط">A+</button>
+      </div>
+      <button class="icon-btn" id="themeBtn" aria-label="تبديل الوضع إلى الفاتح" aria-pressed="false" type="button">☀</button>
+    </div>
+  </div>
+</header>
+
+<nav class="rail" aria-label="التنقل بين الأقسام">
+  <a href="#overview" class="active"><span class="k">玄</span><span class="tip">نظرة عامة</span></a>
+  <a href="#sovereign"><span class="k">帝</span><span class="tip">القيادة السيادية</span></a>
+  <a href="#kingdom"><span class="k">国</span><span class="tip">رتب المملكة</span></a>
+  <a href="#guild"><span class="k">団</span><span class="tip">رتب النقابة</span></a>
+  <a href="#mapping"><span class="k">結</span><span class="tip">العلاقة بينهما</span></a>
+  <a href="#ascent"><span class="k">昇</span><span class="tip">الترقّي بالجدارة</span></a>
+</nav>
+
+<div id="menuOverlay" role="dialog" aria-modal="true" aria-label="قائمة الأقسام">
+  <button class="icon-btn" id="menuClose" aria-label="إغلاق القائمة" type="button">✕</button>
+  <a class="mlink" href="#overview"><span class="mk">玄</span>نظرة عامة<span class="mi">👑</span></a>
+  <a class="mlink" href="#sovereign"><span class="mk">帝</span>القيادة السيادية<span class="mi">🏰</span></a>
+  <a class="mlink" href="#kingdom"><span class="mk">国</span>رتب المملكة<span class="mi">♜</span></a>
+  <a class="mlink" href="#guild"><span class="mk">団</span>رتب النقابة<span class="mi">🛡️</span></a>
+  <a class="mlink" href="#mapping"><span class="mk">結</span>العلاقة بينهما<span class="mi">↔️</span></a>
+  <a class="mlink" href="#ascent"><span class="mk">昇</span>الترقّي بالجدارة<span class="mi">🌱</span></a>
+</div>
+
+<section class="hero" id="overview" aria-labelledby="pageTitle">
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="hero-glow g2" aria-hidden="true"></div>
+  <span class="vtext" aria-hidden="true">エレボス・階級制度</span>
+  <span class="vtext2" aria-hidden="true">ASCEND FROM THE ABYSS</span>
+
+  <div class="eyebrow anim d1">王国の階級 · THE TWO-TIER ORDER</div>
+  <h1 id="pageTitle" aria-label="EREBUS"><span class="ltr">E</span><span class="ltr">R</span><span class="ltr">E</span><span class="ltr">B</span><span class="ltr">U</span><span class="ltr">S</span></h1>
+  <p class="hero-ar anim d2">من <em>الهاوية</em>… إلى <em>العرش</em></p>
+  <div class="hero-rule anim d3" aria-hidden="true"><i></i></div>
+  <p class="hero-desc anim d3">للنظام مستويان: قيادة للمملكة، وإدارة داخل كل نقابة. الرتب الإدارية متاحة للكفؤين، لكن المناصب الحساسة والحاسمة للمملكة لا يصل إليها الأعضاء عبر الترقّي، وتبقى صلاحياتها بيد الإمبراطور.</p>
+  <div class="meta-chips anim d4">
+    <span class="mchip">👑 <b>قيادة مركزية</b></span>
+    <span class="mchip">🏷️ <b>نقابات مستقلة إداريًا</b></span>
+    <span class="mchip">⚖️ <b>صلاحيات محددة</b></span>
+    <span class="mchip">🌱 <b>ترقٍّ بالاستحقاق</b></span>
+  </div>
+  <div class="stats anim d5">
+    <div class="stat"><b data-count="8">0</b><span>صفوف في قيادة المملكة وإدارتها</span></div>
+    <div class="stat"><b data-count="5">0</b><span>درجات داخل كل نقابة</span></div>
+    <div class="stat"><b data-count="1">0</b><span>سيادة عليا لا تُنال</span></div>
+  </div>
+  <div class="scroll-cue anim d5" aria-hidden="true"><span>انزل إلى الهاوية</span><span class="cue-line"><i></i></span></div>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="mq-track">
+    <span>EREBUS — エレボス — الهاوية — ASCEND FROM THE ABYSS — 王国の階級 — TWO-TIER ORDER</span>
+    <span>EREBUS — エレボス — الهاوية — ASCEND FROM THE ABYSS — 王国の階級 — TWO-TIER ORDER</span>
+  </div>
+</div>
+
+<div class="wrap">
+<main id="main">
+
+  <div class="intro" data-reveal><strong>الفكرة باختصار:</strong> المملكة مثل الدولة: تضع النظام وتدير الملفات العامة. والنقابات مثل الوحدات التابعة: لكل واحدة مؤسس ونائب وفريق يعمل داخل نقابته. التشابه في الوظائف لا يعني تساوي الصلاحيات.</div>
+
+  <section id="sovereign" data-group="القيادة السيادية" aria-labelledby="sovereignTitle">
+    <div class="sec-head" data-reveal>
+      <span class="sec-ghost" aria-hidden="true">01</span>
+      <div class="sec-eyebrow">TIER 01 — 上層 · SOVEREIGN</div>
+      <h2 id="sovereignTitle">القيادة السيادية للمملكة</h2>
+      <p class="sec-lead">مناصب سيادية وحساسة خارج مسار ترقّي الأعضاء — لا تُنال بالتدرّج، بل بالتفويض والتعيين.</p>
+    </div>
+
+    <article class="rank-card throne" id="rank-emperor" data-reveal data-search="الإمبراطور Emperor المؤسس رأس الدولة سيادة عليا قرار نهائي تأسيس عرش">
+      <span class="orbit" aria-hidden="true"></span><span class="orbit o2" aria-hidden="true"></span><span class="embers" aria-hidden="true"></span>
+      <div class="throne-side">
+        <svg class="crown" viewBox="0 0 96 72" aria-hidden="true">
+          <path class="cp" d="M14 56 L20 22 L36 38 L48 12 L60 38 L76 22 L82 56 Z"/>
+          <path class="cp" d="M12 56 H84"/>
+          <path class="cp" d="M20 66 H76"/>
+          <circle class="cc" cx="20" cy="17" r="3"/>
+          <circle class="cc" cx="48" cy="7" r="3.2"/>
+          <circle class="cc" cx="76" cy="17" r="3"/>
+        </svg>
+        <span class="throne-num">SOVEREIGN</span>
+      </div>
+      <div class="throne-main">
+        <div class="rank-top"><h3 class="rank-name">الإمبراطور</h3><span class="rank-en">EMPEROR</span><span class="tag">المؤسس · منصب سيادي</span></div>
+        <p>مؤسس المملكة وصاحب السيادة العليا. يضع الإطار العام، ويعتمد القرارات النهائية، وتبقى بيده المناصب والصلاحيات الحساسة ذات الأهمية للمملكة.</p>
+        <ul class="perks"><li>القرار السيادي النهائي</li><li>اعتماد القواعد والتعيينات العليا</li><li>تفويض الصلاحيات ومراجعتها</li></ul>
+      </div>
+    </article>
+
+    <div class="spine plain" data-reveal>
+      <article class="rank-card" id="rank-marquis" data-search="Marquis ماركيز نائب الإمبراطور نائب التاج منصب سيادي تعيين تفويض مباشر">
+        <div class="rank-top"><h3 class="rank-name">الماركيز</h3><span class="rank-en">MARQUIS</span><span class="tag">نائب الإمبراطور · بالتفويض</span></div>
+        <p>نائب الإمبراطور والمسؤول عن متابعة إدارة المملكة بتفويض مباشر. هذا منصب سيادي لا يصل إليه عضو عبر سلّم الترقيات، ولا يمنح صاحبه تلقائيًا صلاحيات الملفات الحساسة المحفوظة للإمبراطور.</p>
+        <ul class="perks"><li>ينوب عن الإمبراطور عند تكليفه</li><li>يتابع أداء مسؤولي المملكة</li><li>لا يُنال بمجرد التدرّج الوظيفي</li></ul>
+      </article>
+    </div>
+  </section>
+
+  <section id="kingdom" data-group="رتب المملكة" aria-labelledby="kingdomTitle">
+    <div class="sec-head" data-reveal>
+      <span class="sec-ghost" aria-hidden="true">02</span>
+      <div class="sec-eyebrow">KINGDOM RANKS — 王国の階級</div>
+      <h2 id="kingdomTitle">رتب ومسؤوليات المملكة</h2>
+      <p class="sec-lead">متاحة للعضو الكفء عند الاستحقاق — ضمن صلاحيات الوظيفة وحدودها.</p>
+    </div>
+    <div class="spine">
+      <span class="flow" aria-hidden="true"></span>
+
+      <article class="rank-card" id="rank-earl" data-reveal style="--d:.05s" data-search="Earl إيرل مستشار استراتيجي تخطيط قوانين فعاليات رتبة مملكة ترقية">
+        <span class="node" aria-hidden="true"></span><span class="ghost" aria-hidden="true">1</span>
+        <div class="rank-top"><h3 class="rank-name">الإيرل — Earl</h3><span class="rank-en">المستشار الاستراتيجي ◈</span><span class="tag">رتبة مملكة قابلة للترقّي</span></div>
+        <p>يساعد في التخطيط، ويدرس المقترحات، ويقدّم توصيات للقيادة. لا يملك سيادة مستقلة على المملكة.</p>
+        <ul class="perks"><li>تحليل الخطط والقرارات</li><li>إعداد مقترحات القوانين والفعاليات</li></ul>
+      </article>
+
+      <article class="rank-card" id="rank-viscount" data-reveal style="--d:.1s" data-search="Viscount فيسكونت خازن البنك المال اقتصاد نقاط مكافآت ترقية رتبة المملكة">
+        <span class="node" aria-hidden="true"></span><span class="ghost" aria-hidden="true">2</span>
+        <div class="rank-top"><h3 class="rank-name">الفيسكونت — Viscount</h3><span class="rank-en">مسؤول البنك والنقاط 💰</span><span class="tag">رتبة مملكة قابلة للترقّي</span></div>
+        <p>يتابع نظام النقاط والمكافآت اليومية وفق قواعد معلنة، مع توثيق السجلات. ولا يعني هذا المنصب امتلاك خزينة سيادية أو صلاحيات مالية حساسة.</p>
+        <ul class="perks"><li>تنظيم حسابات النقاط</li><li>تسجيل الجوائز والمكافآت</li></ul>
+      </article>
+
+      <article class="rank-card" id="rank-baron" data-reveal style="--d:.15s" data-search="Baron بارون العلاقات الخارجية استقبال الأعضاء التحالفات سفارة رتبة المملكة">
+        <span class="node" aria-hidden="true"></span><span class="ghost" aria-hidden="true">3</span>
+        <div class="rank-top"><h3 class="rank-name">البارون — Baron</h3><span class="rank-en">مسؤول العلاقات والاستقبال 🌐</span><span class="tag">رتبة مملكة قابلة للترقّي</span></div>
+        <p>ينظّم استقبال الأعضاء والتواصل الخارجي، ويعمل ضمن السياسة التي تعتمدها قيادة المملكة.</p>
+        <ul class="perks"><li>تنسيق التواصل والتحالفات</li><li>متابعة بوابة الاستقبال</li></ul>
+      </article>
+
+      <article class="rank-card" id="rank-baronet" data-reveal style="--d:.2s" data-search="Baronet بارونيت كبير المشرفين الرقابة تنظيم المشرفين رتبة المملكة">
+        <span class="node" aria-hidden="true"></span><span class="ghost" aria-hidden="true">4</span>
+        <div class="rank-top"><h3 class="rank-name">البارونيت — Baronet</h3><span class="rank-en">قائد الإشراف ⚜️</span><span class="tag">رتبة مملكة قابلة للترقّي</span></div>
+        <p>ينظّم الإشراف ومتابعة القاعات، ويرفع الملاحظات للقيادة. صلاحياته إدارية ومحددة بمهمته.</p>
+        <ul class="perks"><li>توزيع مهام الإشراف</li><li>متابعة الالتزام ورفع التقارير</li></ul>
+      </article>
+
+      <article class="rank-card" id="rank-knight" data-reveal style="--d:.25s" data-search="Knight فارس النظام إشراف قوانين إنذارات تطبيق الأنظمة رتبة المملكة">
+        <span class="node" aria-hidden="true"></span><span class="ghost" aria-hidden="true">5</span>
+        <div class="rank-top"><h3 class="rank-name">الفارس — Knight</h3><span class="rank-en">مشرف النظام 🛡️</span><span class="tag">رتبة مملكة قابلة للترقّي</span></div>
+        <p>يطبّق قواعد المملكة في نطاق تكليفه، ويتعامل مع المخالفات وفق الإجراءات المعتمدة.</p>
+        <ul class="perks"><li>التنبيه والإنذار عند الحاجة</li><li>إحالة الحالات الكبيرة للمسؤول الأعلى</li></ul>
+      </article>
+
+      <article class="rank-card" id="rank-squire" data-reveal style="--d:.3s" data-search="Squire سكواير مساعد مشرف حارس بروتوكول تدريب رتبة المملكة">
+        <span class="node" aria-hidden="true"></span><span class="ghost" aria-hidden="true">6</span>
+        <div class="rank-top"><h3 class="rank-name">المرافق — Squire</h3><span class="rank-en">مساعد الإشراف 🗡️</span><span class="tag">بداية مسار المسؤولية</span></div>
+        <p>يساعد في التنظيم والإرشاد ويتدرّب على المسؤوليات، تحت متابعة مشرف أقدم.</p>
+        <ul class="perks"><li>مساندة فرق الإشراف</li><li>إرشاد الأعضاء الجدد</li></ul>
+      </article>
+    </div>
+  </section>
+
+  <section id="guild" data-group="رتب النقابة" aria-labelledby="guildTitle">
+    <div class="sec-head" data-reveal>
+      <span class="sec-ghost" aria-hidden="true">03</span>
+      <div class="sec-eyebrow">TIER 02 — 下層 · GUILD ORDER</div>
+      <h2 id="guildTitle">الرتب المصغّرة داخل كل نقابة</h2>
+      <p class="sec-lead">إدارة محلية للنقابة — لا تمنح سلطة على بقية المملكة.</p>
+    </div>
+    <div class="spine violet">
+      <span class="flow" aria-hidden="true"></span>
+
+      <article class="rank-card" id="rank-guild-founder" data-reveal style="--d:.05s" data-search="مؤسس النقابة قائد النقابة Guild Founder مؤسس محلي">
+        <span class="node" aria-hidden="true"></span><span class="ghost" aria-hidden="true">G1</span>
+        <div class="rank-top"><h3 class="rank-name">مؤسس النقابة</h3><span class="rank-en">GUILD FOUNDER</span><span class="tag">قيادة محلية</span></div>
+        <p>أنشأ النقابة أو كُلّف بقيادتها. يدير فريقها اليومي ويحافظ على التزامها بنظام المملكة.</p>
+        <ul class="perks"><li>تنظيم شؤون النقابة</li><li>اختيار فريق العمل المحلي وفق قواعد المملكة</li></ul>
+      </article>
+
+      <article class="rank-card" id="rank-guild-deputy" data-reveal style="--d:.1s" data-search="نائب مؤسس النقابة Guild Deputy نائب النقابة إدارة محلية">
+        <span class="node" aria-hidden="true"></span><span class="ghost" aria-hidden="true">G2</span>
+        <div class="rank-top"><h3 class="rank-name">نائب مؤسس النقابة</h3><span class="rank-en">GUILD DEPUTY</span><span class="tag">نائب محلي</span></div>
+        <p>يساعد المؤسس، ويتولى الإدارة عند غيابه أو عند تكليفه بوضوح.</p>
+        <ul class="perks"><li>متابعة المهام اليومية</li><li>التنسيق بين فريق النقابة والقيادة</li></ul>
+      </article>
+
+      <article class="rank-card" id="rank-guild-leads" data-reveal style="--d:.15s" data-search="مسؤولو الأقسام داخل النقابة المال النقاط التنظيم الاستقبال الإشراف Guild Leads">
+        <span class="node" aria-hidden="true"></span><span class="ghost" aria-hidden="true">G3</span>
+        <div class="rank-top"><h3 class="rank-name">مسؤولو أقسام النقابة</h3><span class="rank-en">GUILD LEADS</span><span class="tag">نسخة محلية مصغّرة</span></div>
+        <p>تُوزع المهام بحسب الحاجة، مثل مسؤول التنظيم، أو النقاط والمكافآت، أو استقبال الأعضاء، أو الإشراف.</p>
+        <ul class="perks"><li>مسؤول محلي للنقاط يتبع قواعد مسؤول البنك</li><li>مسؤول استقبال محلي ينسّق مع مسؤول المملكة</li></ul>
+      </article>
+
+      <article class="rank-card" id="rank-guild-staff" data-reveal style="--d:.2s" data-search="موظفو النقابة المشرفون الفريق Guild Staff موظف">
+        <span class="node" aria-hidden="true"></span><span class="ghost" aria-hidden="true">G4</span>
+        <div class="rank-top"><h3 class="rank-name">فريق النقابة وموظفوها</h3><span class="rank-en">GUILD STAFF</span><span class="tag">تنفيذ ومساندة</span></div>
+        <p>ينفّذون المهام التي يكلّفهم بها مؤسس النقابة أو نائبه، كلٌّ في نطاق مسؤولياته.</p>
+        <ul class="perks"><li>المساعدة في التنظيم</li><li>رفع الملاحظات للمسؤول المحلي</li></ul>
+      </article>
+
+      <article class="rank-card zero" id="rank-citizen" data-reveal style="--d:.25s" data-search="Citizen Recruit عضو النقابة مواطن مستجد رتبة صفر عضو">
+        <span class="node" aria-hidden="true"></span><span class="ghost" aria-hidden="true">G5</span>
+        <div class="rank-top"><h3 class="rank-name">عضو النقابة / المستجد</h3><span class="rank-en">MEMBER / RECRUIT 🔰</span><span class="tag">قاعدة النقابة</span></div>
+        <p>عضو يبدأ من نقطة الصفر، ويمكنه اكتساب مسؤوليات داخل نقابته أو الترشّح لمسار رتب المملكة عند إثبات الجدارة.</p>
+        <ul class="perks"><li>لا صلاحيات إدارية تلقائية</li><li>التفاعل والانضباط أساس التقدم</li></ul>
+      </article>
+    </div>
+  </section>
+
+  <section id="mapping" data-group="العلاقة بين النظامين" aria-labelledby="mappingTitle">
+    <div class="sec-head" data-reveal>
+      <span class="sec-ghost" aria-hidden="true">04</span>
+      <div class="sec-eyebrow">MAPPING — 結びつき</div>
+      <h2 id="mappingTitle">كيف ترتبط رتب المملكة برتب النقابة؟</h2>
+    </div>
+
+    <div class="map-grid" data-reveal>
+      <div class="map-box">
+        <span class="mb-tag">TIER 01 · KINGDOM</span>
+        <h3>المملكة — الصورة الكبرى</h3>
+        <ul><li>تضع الإطار والمعايير والسياسات</li><li>تدير الملفات العامة على مستوى المملكة</li><li>قراراتها ملزمة لجميع النقابات</li></ul>
+      </div>
+      <div class="map-mid" aria-hidden="true">
+        <svg class="map-arrows" viewBox="0 0 120 64">
+          <line class="dash" x1="6" y1="16" x2="104" y2="16"/><polygon class="arr" points="104,10 119,16 104,22"/>
+          <line class="dash bk" x1="114" y1="48" x2="16" y2="48"/><polygon class="arr bk" points="16,42 1,48 16,54"/>
+        </svg>
+      </div>
+      <div class="map-box violet">
+        <span class="mb-tag">TIER 02 · GUILD</span>
+        <h3>النقابة — التنفيذ المحلي</h3>
+        <ul><li>تطبّق النظام داخل حدود نقابتها</li><li>تدير شؤونها اليومية بفريقها المحلي</li><li>تتواصل مع المسؤول المختص في المملكة</li></ul>
+      </div>
+    </div>
+
+    <div class="laws">
+      <article class="law" data-reveal style="--d:.05s"><span class="law-ico"><span>🏛️</span></span><strong>المملكة تضع الإطار</strong><p>المسؤول العام يحدد المعايير والسياسات للملف الذي يشرف عليه على مستوى المملكة.</p></article>
+      <article class="law" data-reveal style="--d:.12s"><span class="law-ico"><span>🏷️</span></span><strong>النقابة تطبّق محليًا</strong><p>نظير المسؤول داخل النقابة ينفذ العمل في نقابته، ويتواصل مع مسؤول المملكة المختص.</p></article>
+      <article class="law" data-reveal style="--d:.19s"><span class="law-ico"><span>⚖️</span></span><strong>المناصب لا تتساوى</strong><p>مؤسس النقابة يقود نقابته فقط؛ ولا يصبح تلقائيًا مسؤولًا في المملكة أو نائبًا للإمبراطور.</p></article>
+    </div>
+
+    <div class="quote" data-reveal><div class="quote-inner"><p>المملكة تدير الصورة الكبرى؛ والنقابة تدير شؤونها اليومية ضمن النظام.</p><small>THE TWO-TIER ORDER</small></div></div>
+  </section>
+
+  <section id="ascent" data-group="الترقّي بالجدارة" aria-labelledby="ascentTitle">
+    <div class="sec-head" data-reveal>
+      <span class="sec-ghost" aria-hidden="true">05</span>
+      <div class="sec-eyebrow">ASCENT — 昇進</div>
+      <h2 id="ascentTitle">الترقّي بالجدارة — طريق واضح لا قفزات عشوائية</h2>
+    </div>
+
+    <div class="steps">
+      <article class="step" data-reveal style="--d:.05s"><span class="step-num" aria-hidden="true">01</span><span class="step-ico">🌱</span><strong>ابدأ من العضوية</strong><p>التفاعل، احترام القواعد، والاعتمادية تفتح أول فرصة لتحمل مسؤولية داخل النقابة.</p></article>
+      <article class="step" data-reveal style="--d:.12s"><span class="step-num" aria-hidden="true">02</span><span class="step-ico">📈</span><strong>المناصب الإدارية متاحة</strong><p>المؤهل والكفء يستطيع التقدم إلى رتب المملكة الإدارية عند وجود حاجة وثبوت الجدارة.</p></article>
+      <article class="step" data-reveal style="--d:.19s"><span class="step-num" aria-hidden="true">03</span><span class="step-ico">👑</span><strong>السيادة ليست ترقية عادية</strong><p>الإمبراطور ونائبه والمناصب الحساسة للمملكة ليست درجات ترقٍّ؛ لا يصل إليها الأعضاء، وتبقى صلاحياتها السيادية بيد الإمبراطور.</p></article>
+    </div>
+
+    <div class="intro" data-reveal style="margin-top:16px"><strong>قاعدة مهمة:</strong> لا يصل الأعضاء إلى المناصب الحساسة ذات الأهمية للمملكة عبر الترقّي. كما لا تنتقل صلاحية رتبة المملكة إلى النقابة تلقائيًا، ولا تنتقل صلاحية مؤسس النقابة إلى بقية النقابات؛ لكل تكليف نطاق محدد ومسؤول مباشر.</div>
+
+    <div class="quote" data-reveal><div class="quote-inner"><p>«الرتبة تُكتسب بالعمل؛ والصلاحية لا تتجاوز حدود التكليف.»</p><small>CODE OF EREBUS</small></div></div>
+  </section>
+
+</main>
+</div>
+
+<footer>
+  <div class="foot-brand">EREBUS — エレボス</div>
+  <div>© 2026 — EREBUS | TWO-TIER ORDER · 王国の階級</div>
+  <div class="foot-label">ASCEND FROM THE ABYSS</div>
+</footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="العودة إلى الأعلى">↑</button>
+
+<div id="searchOverlay" role="dialog" aria-modal="true" aria-label="البحث في نظام الرتب">
+  <div class="s-box">
+    <div class="s-row"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="ابحث عن رتبة أو صلاحية…" autocomplete="off"><kbd style="font-size:10px;color:var(--subtle)">ESC</kbd></div>
+    <div class="s-hint">اكتب اسم الرتبة أو أحد الواجبات — مثال: «نقاط»، «إشراف»، «مؤسس»</div>
+    <div class="s-res" id="results"></div>
+  </div>
+</div>
+<script>
+(function(){
+  'use strict';
+  const body = document.body;
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- preloader ---------- */
+  const loader = document.getElementById('loader');
+  function finishLoad(){ loader.classList.add('done'); body.classList.add('loaded'); }
+  setTimeout(finishLoad, 1900);
+  window.addEventListener('load', () => setTimeout(finishLoad, 400));
+
+  /* ---------- custom cursor ---------- */
+  const cDot = document.getElementById('cDot'), cRing = document.getElementById('cRing');
+  let mx = innerWidth/2, my = innerHeight/2, rx = mx, ry = my;
+  addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; cDot.style.left = mx+'px'; cDot.style.top = my+'px'; }, {passive:true});
+  (function loopCursor(){
+    rx += (mx-rx)*.14; ry += (my-ry)*.14;
+    cRing.style.left = rx+'px'; cRing.style.top = ry+'px';
+    requestAnimationFrame(loopCursor);
+  })();
+  document.addEventListener('mouseover', e => { if(e.target.closest('a,button,input,.rank-card,.law,.stat,.step')) body.classList.add('cur-hover'); });
+  document.addEventListener('mouseout', e => { if(!e.relatedTarget || !e.relatedTarget.closest('a,button,input,.rank-card,.law,.stat,.step')) body.classList.remove('cur-hover'); });
+
+  /* ---------- starfield / embers canvas ---------- */
+  const cv = document.getElementById('space'), ctx = cv.getContext('2d');
+  let W, H, stars = [], embers = [], pmx = .5, pmy = .5;
+  function resize(){
+    W = cv.width = innerWidth; H = cv.height = innerHeight;
+    stars = Array.from({length: Math.min(150, W/9)}, () => ({
+      x: Math.random()*W, y: Math.random()*H,
+      r: .4 + Math.random()*1.1, sp: .4 + Math.random()*1.4, ph: Math.random()*Math.PI*2, d: .3 + Math.random()*.7
+    }));
+    embers = Array.from({length: 24}, () => newEmber(true));
+  }
+  function newEmber(any){
+    return { x: Math.random()*W, y: any ? Math.random()*H : H + 12,
+      vy: .18 + Math.random()*.42, r: .8 + Math.random()*1.8,
+      hue: Math.random() < .7 ? '255,59,87' : '161,125,255', a: .25 + Math.random()*.5 };
+  }
+  addEventListener('resize', resize); resize();
+  addEventListener('mousemove', e => { pmx = e.clientX/W; pmy = e.clientY/H; }, {passive:true});
+  let t = 0;
+  function draw(){
+    t += .016;
+    ctx.clearRect(0,0,W,H);
+    for(const s of stars){
+      const a = .25 + .55*(.5 + .5*Math.sin(t*s.sp + s.ph));
+      ctx.globalAlpha = a;
+      ctx.fillStyle = '#f4efe6';
+      ctx.beginPath();
+      ctx.arc(s.x + (pmx-.5)*22*s.d, s.y + (pmy-.5)*22*s.d, s.r, 0, 7);
+      ctx.fill();
+    }
+    for(let i=0;i<embers.length;i++){
+      let e = embers[i];
+      e.y -= e.vy; e.x += Math.sin(t*1.4 + e.y*.01)*.22;
+      if(e.y < -14) embers[i] = e = newEmber(false);
+      ctx.globalAlpha = e.a * Math.min(1, e.y/(H*.28));
+      ctx.fillStyle = 'rgba(' + e.hue + ',1)';
+      ctx.shadowColor = 'rgba(' + e.hue + ',.9)'; ctx.shadowBlur = 8;
+      ctx.beginPath(); ctx.arc(e.x, e.y, e.r, 0, 7); ctx.fill();
+      ctx.shadowBlur = 0;
+    }
+    ctx.globalAlpha = 1;
+    if(!reduceMotion) requestAnimationFrame(draw);
+  }
+  draw();
+
+  /* ---------- throne embers ---------- */
+  document.querySelectorAll('.embers').forEach(box => {
+    for(let i=0;i<14;i++){
+      const s = document.createElement('i');
+      const size = 2.5 + Math.random()*3.5;
+      s.style.cssText = 'left:' + (Math.random()*100) + '%;width:' + size + 'px;height:' + size + 'px;animation-duration:' + (4 + Math.random()*4.5) + 's;animation-delay:' + (Math.random()*4) + 's;';
+      box.appendChild(s);
+    }
+  });
+
+  /* ---------- theme ---------- */
+  const themeBtn = document.getElementById('themeBtn');
+  const metaTheme = document.getElementById('metaTheme');
+  function applyTheme(light){
+    body.classList.toggle('light', light);
+    themeBtn.textContent = light ? '☾' : '☀';
+    themeBtn.setAttribute('aria-pressed', String(light));
+    themeBtn.setAttribute('aria-label', light ? 'تبديل الوضع إلى الداكن' : 'تبديل الوضع إلى الفاتح');
+    metaTheme.content = light ? '#f3efe8' : '#060609';
+    localStorage.setItem('erebusTheme', light ? 'light' : 'dark');
+  }
+  themeBtn.addEventListener('click', () => applyTheme(!body.classList.contains('light')));
+  if(localStorage.getItem('erebusTheme') === 'light') applyTheme(true);
+
+  /* ---------- font size ---------- */
+  document.querySelectorAll('[data-size]').forEach(b => b.addEventListener('click', () => {
+    body.style.setProperty('--body-size', b.dataset.size === 'large' ? '18px' : '14px');
+  }));
+
+  /* ---------- mobile menu ---------- */
+  const menuOverlay = document.getElementById('menuOverlay');
+  const menuBtn = document.getElementById('menuBtn');
+  function openMenu(){ menuOverlay.classList.add('open'); menuBtn.setAttribute('aria-expanded','true'); }
+  function closeMenu(){ menuOverlay.classList.remove('open'); menuBtn.setAttribute('aria-expanded','false'); }
+  menuBtn.addEventListener('click', openMenu);
+  document.getElementById('menuClose').addEventListener('click', closeMenu);
+  menuOverlay.querySelectorAll('.mlink').forEach(a => a.addEventListener('click', closeMenu));
+
+  /* ---------- search ---------- */
+  const overlay = document.getElementById('searchOverlay');
+  const searchInput = document.getElementById('searchInput');
+  const results = document.getElementById('results');
+  const searchables = [...document.querySelectorAll('[data-search]')];
+  function openSearch(){ overlay.classList.add('open'); searchInput.value=''; renderResults(''); setTimeout(() => searchInput.focus(), 40); }
+  function closeSearch(){ overlay.classList.remove('open'); document.getElementById('searchBtn').focus(); }
+  function renderResults(q){
+    const query = q.trim().toLocaleLowerCase('ar');
+    const matches = searchables.filter(el => !query || (el.dataset.search + ' ' + el.innerText).toLocaleLowerCase('ar').includes(query));
+    if(!matches.length){
+      results.innerHTML = '<div class="s-empty">لا توجد رتبة مطابقة… جرّب كلمة أخرى.</div>';
+      return;
+    }
+    results.innerHTML = matches.map(el => {
+      const name = el.querySelector('.rank-name').textContent;
+      const tag = el.querySelector('.rank-tag') ? el.querySelector('.rank-tag').textContent : '';
+      const group = el.closest('[data-group]') ? el.closest('[data-group]').dataset.group : '';
+      return '<a class="s-item" href="#' + el.id + '"><span class="si-name">' + name + '</span>' +
+        (tag ? '<span class="si-tag">' + tag + '</span>' : '') +
+        (group ? '<span class="si-group">' + group + '</span>' : '') + '</a>';
+    }).join('');
+    results.querySelectorAll('a').forEach(a => a.addEventListener('click', closeSearch));
+  }
+  document.getElementById('searchBtn').addEventListener('click', openSearch);
+  searchInput.addEventListener('input', () => renderResults(searchInput.value));
+  overlay.addEventListener('click', e => { if(e.target === overlay) closeSearch(); });
+  document.addEventListener('keydown', e => {
+    if(e.key === 'Escape'){ closeSearch(); closeMenu(); }
+    if(e.key === '/' && !['INPUT','TEXTAREA'].includes(document.activeElement.tagName)){ e.preventDefault(); openSearch(); }
+  });
+
+  /* ---------- progress + to top ---------- */
+  const progress = document.getElementById('progress');
+  const toTop = document.getElementById('toTop');
+  function onScroll(){
+    const max = document.documentElement.scrollHeight - innerHeight;
+    progress.style.width = (max > 0 ? scrollY/max*100 : 0) + '%';
+    toTop.classList.toggle('show', scrollY > 500);
+  }
+  addEventListener('scroll', onScroll, {passive:true}); onScroll();
+  toTop.addEventListener('click', () => scrollTo({top:0, behavior:'smooth'}));
+
+  /* ---------- reveal on scroll ---------- */
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(en => { if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+  }, {threshold:.1, rootMargin:'0px 0px -6% 0px'});
+  document.querySelectorAll('[data-reveal]').forEach(el => io.observe(el));
+
+  /* ---------- counters ---------- */
+  const cio = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if(!en.isIntersecting) return;
+      const el = en.target, target = +el.dataset.count, dur = 1300, t0 = performance.now();
+      (function tick(now){
+        const p = Math.min(1, (now - t0)/dur), e = 1 - Math.pow(1-p, 3);
+        el.textContent = Math.round(target * e);
+        if(p < 1) requestAnimationFrame(tick);
+      })(t0);
+      cio.unobserve(el);
+    });
+  }, {threshold:.5});
+  document.querySelectorAll('[data-count]').forEach(el => cio.observe(el));
+
+  /* ---------- active nav ---------- */
+  const navLinks = [...document.querySelectorAll('.rail a, .mlink')];
+  const secIds = ['overview','sovereign','kingdom','guild','mapping','ascent'];
+  const navIO = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if(en.isIntersecting){
+        navLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + en.target.id));
+      }
+    });
+  }, {rootMargin:'-25% 0px -65% 0px'});
+  secIds.forEach(id => { const s = document.getElementById(id); if(s) navIO.observe(s); });
+
+  /* ---------- 3D tilt ---------- */
+  if(matchMedia('(hover:hover) and (pointer:fine)').matches && !reduceMotion){
+    document.querySelectorAll('.rank-card,.law,.step,.stat').forEach(card => {
+      card.addEventListener('mousemove', e => {
+        const r = card.getBoundingClientRect();
+        const x = (e.clientX - r.left)/r.width - .5, y = (e.clientY - r.top)/r.height - .5;
+        card.style.transform = 'perspective(900px) rotateX(' + (-y*3.4).toFixed(2) + 'deg) rotateY(' + (x*4.2).toFixed(2) + 'deg) translateY(-4px)';
+      });
+      card.addEventListener('mouseleave', () => { card.style.transform = ''; });
+    });
+  }
+})();
+</script>
+</body>
+</html>
